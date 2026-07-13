@@ -1,0 +1,8 @@
+{
+  "name": "robotics-kit",
+  "version": "0.1.0",
+  "description": "Reduce-to-practice toolkit for the code -> sim -> real-robot ladder. Ships 3 self-testing subagents and 4 repeatable commands so every session tests its own work against acceptance criteria before you see it.",
+  "author": { "name": "di-omics", "email": "di.autonomouslab@gmail.com" },
+  "license": "MIT",
+  "keywords": ["robotics", "lab-automation", "pylabrobot", "opentrons", "lerobot", "vla", "evals"]
+}

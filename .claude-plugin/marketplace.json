@@ -1,0 +1,15 @@
+{
+  "name": "robotics-devkit",
+  "owner": { "name": "di-omics", "email": "di.autonomouslab@gmail.com" },
+  "description": "Reusable toolkit for the code -> sim -> real-robot ladder: reduce-to-practice subagents and commands for CV/VLM/VLA + lab-automation repos.",
+  "plugins": [
+    {
+      "name": "robotics-kit",
+      "source": "./plugins/robotics-kit",
+      "description": "Self-testing subagents (eval-runner, protocol-linter, sim-smoke-tester) and repeatable commands (new-repo, reduce-to-practice, run-libero, demo-gif) for shipping demonstrated, acceptance-criteria-backed robotics work.",
+      "version": "0.1.0",
+      "category": "engineering",
+      "keywords": ["robotics", "lab-automation", "pylabrobot", "opentrons", "lerobot", "vla", "evals", "reduce-to-practice"]
+    }
+  ]
+}
