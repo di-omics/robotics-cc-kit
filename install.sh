@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Drop the robotics-kit into a target repo, standalone (no plugin system required).
 # Copies the subagents + commands into <repo>/.claude/, installs settings.json (permissions +
-# ruff hook), and seeds CLAUDE.md + docs/PLAN.md. Existing files are backed up, never
-# clobbered.
+# ruff hook), and seeds CLAUDE.md + docs/PLAN.md. An existing settings.json is
+# backed up to settings.json.bak, an existing CLAUDE.md or PLAN.md is kept, kit agents/commands are replaced.
 #
 # Usage:   ./install.sh /path/to/repo
 # Plugin:  see the "Plugin path" note printed at the end, or the README.

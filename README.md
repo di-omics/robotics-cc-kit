@@ -1,6 +1,6 @@
 # robotics-devkit
 
-A toolkit for the code -> sim -> real-robot ladder. It gives every repo a brain (project
+A Claude Code plugin and project template for the code -> sim -> real-robot ladder. It gives every repo a brain (project
 memory), hands (MCP servers), specialists (self-testing subagents), and verbs (repeatable
 commands) -- so each session tests its own work against acceptance criteria before you see it.
 
@@ -32,7 +32,7 @@ robotics-devkit/
 4. **Give it specialists:** the 3 subagents test the work before you see it.
 5. **Give it verbs:** the 4 commands are the moves you repeat on every repo.
 
-## Two ways to install
+## 2 ways to install
 
 ### A) Plugin (recommended for reuse across many repos)
 ```
@@ -48,7 +48,9 @@ Agents, commands, the hook, and MCP come from the plugin everywhere. Then per re
 ./install.sh /path/to/your-repo
 ```
 Copies the subagents + commands into `<repo>/.claude/`, installs `settings.json`, and seeds
-`CLAUDE.md` + `docs/PLAN.md`. Existing files are backed up, never overwritten.
+`CLAUDE.md` + `docs/PLAN.md`. An existing `.claude/settings.json` is saved as `settings.json.bak`
+first, an existing `.claude/CLAUDE.md` or `docs/PLAN.md` is kept, and agent or command files with
+the kit's names are replaced.
 
 ## Connect MCP once (shared across repos)
 ```
@@ -58,12 +60,12 @@ claude mcp add --transport http hf https://huggingface.co/mcp -H "Authorization:
 claude mcp list
 ```
 Server identifiers drift; if an `add` errors, run `claude mcp add <name> --help` or check the MCP
-registry. The four roles (browser/sim, GitHub, Hugging Face, filesystem) are what matter.
+registry. The 3 roles (browser/sim, GitHub, Hugging Face) are what matter.
 
 ## First run
 ```
 cp <path-to>/robotics-devkit/template/docs/PLAN.md your-repo/docs/PLAN.md
-# add the two per-repo files, edit the <EDIT> rungs, then:
+# add the 2 per-repo files, edit the <EDIT> rungs, then:
 /new-repo cv-labware-detector "detect labware/wells/tips/meniscus from a webcam"
 ```
 
