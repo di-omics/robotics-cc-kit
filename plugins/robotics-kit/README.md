@@ -18,11 +18,11 @@ work against acceptance criteria before you see it.
 **Hook** (`hooks/hooks.json`) -- `ruff check --fix` on the file you just edited (Python only).
 
 **MCP** (`.mcp.json`) -- playwright (sim/browser), github (PRs/CI), hf (datasets/models).
-Set `HF_TOKEN` in your environment for the Hugging Face server.
+Set `HF_TOKEN` and `GITHUB_PAT` (a GitHub personal access token) in your environment for the Hugging Face and GitHub servers.
 
 ## Install
 ```
-claude plugin marketplace add <path-to>/robotics-devkit
+claude plugin marketplace add di-omics/robotics-devkit
 claude plugin install robotics-kit@robotics-devkit
 ```
 Then per repo, add `.claude/CLAUDE.md` + `docs/PLAN.md` (see the kit `template/`).

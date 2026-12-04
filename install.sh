@@ -65,13 +65,13 @@ cat <<'EOF'
 Done. Next:
   - Edit .claude/CLAUDE.md  (set the repo name)
   - Edit docs/PLAN.md  (fill the <EDIT> rungs)
-  - Connect MCP once (shared across repos):
-      claude mcp add playwright npx @playwright/mcp@latest
-      claude mcp add --transport http github https://api.githubcopilot.com/mcp/
-      claude mcp add --transport http hf https://huggingface.co/mcp -H "Authorization: Bearer $HF_TOKEN"
+  - Connect MCP once (shared across repos; export GITHUB_PAT, a GitHub personal access token, and HF_TOKEN first):
+      claude mcp add --scope user playwright npx @playwright/mcp@latest
+      claude mcp add --scope user --transport http github https://api.githubcopilot.com/mcp/ -H "Authorization: Bearer $GITHUB_PAT"
+      claude mcp add --scope user --transport http hf https://huggingface.co/mcp -H "Authorization: Bearer $HF_TOKEN"
 
 Plugin path (instead of this standalone copy, for reuse across many repos):
-      claude plugin marketplace add <path-to>/robotics-devkit
+      claude plugin marketplace add di-omics/robotics-devkit
       claude plugin install robotics-kit@robotics-devkit
   Then only CLAUDE.md + docs/PLAN.md are per-repo; agents/commands/hooks/mcp come from the plugin.
   If you use the plugin, delete the "hooks" block from .claude/settings.json to avoid a duplicate run.

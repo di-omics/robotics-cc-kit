@@ -36,7 +36,7 @@ robotics-devkit/
 
 ### A) Plugin (recommended for reuse across many repos)
 ```
-claude plugin marketplace add <path-to>/robotics-devkit
+claude plugin marketplace add di-omics/robotics-devkit
 claude plugin install robotics-kit@robotics-devkit
 claude plugin list
 ```
@@ -53,10 +53,13 @@ first, an existing `.claude/CLAUDE.md` or `docs/PLAN.md` is kept, and agent or c
 the kit's names are replaced.
 
 ## Connect MCP once (shared across repos)
+Set `GITHUB_PAT` (a GitHub personal access token) and `HF_TOKEN` in your environment first: the
+plugin's MCP servers and the lines below both read them. With the plugin (A), its servers come with
+it, so you can skip these lines.
 ```
-claude mcp add playwright npx @playwright/mcp@latest
-claude mcp add --transport http github https://api.githubcopilot.com/mcp/
-claude mcp add --transport http hf https://huggingface.co/mcp -H "Authorization: Bearer $HF_TOKEN"
+claude mcp add --scope user playwright npx @playwright/mcp@latest
+claude mcp add --scope user --transport http github https://api.githubcopilot.com/mcp/ -H "Authorization: Bearer $GITHUB_PAT"
+claude mcp add --scope user --transport http hf https://huggingface.co/mcp -H "Authorization: Bearer $HF_TOKEN"
 claude mcp list
 ```
 Server identifiers drift; if an `add` errors, run `claude mcp add <name> --help` or check the MCP
@@ -64,9 +67,10 @@ registry. The 3 roles (browser/sim, GitHub, Hugging Face) are what matter.
 
 ## First run
 ```
-cp <path-to>/robotics-devkit/template/docs/PLAN.md your-repo/docs/PLAN.md
+git clone https://github.com/di-omics/robotics-devkit   # skip if you already have it
+cp robotics-devkit/template/docs/PLAN.md your-repo/docs/PLAN.md
 # add the 2 per-repo files, edit the <EDIT> rungs, then:
 /new-repo cv-labware-detector "detect labware/wells/tips/meniscus from a webcam"
 ```
 
-## Verified against the current plugin/marketplace/hook schema (July 2026).
+Checked against the plugin, marketplace and hook schema as of July 2026.
